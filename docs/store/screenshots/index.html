@@ -96,11 +96,30 @@
 
   // ---- Optional per-slide layout variants (opt-in; slides without `layout` render exactly as before) ----
   // slide = {headline, subtext, layout?, secondary?, zoom?}
-  //   layout: 'hero' | 'offset-left' | 'offset-right' | 'zoom' | 'duo'
+  //   layout: 'hero' | 'offset-left' | 'offset-right' | 'zoom' | 'duo' | 'spotlight'
   //   secondary: 1-based raw index for the back device in 'duo' (default: previous slide's raw, next for slide 1; never the front's own raw)
   //   zoom: {x, y, scale, cx?, cy?, size?} screen-percent coords of the focus point (x,y), magnification
   //         (default 2.2), lens centre (cx,cy; default auto) and lens diameter (size, % of screen width, default 48)
-  const LAYOUTS = { 'hero': 1, 'offset-left': 1, 'offset-right': 1, 'zoom': 1, 'duo': 1 };
+  //   highlights: optional array of strings (or {icon, text}) for 'spotlight' layout floating UI card
+  const LAYOUTS = { 'hero': 1, 'offset-left': 1, 'offset-right': 1, 'zoom': 1, 'duo': 1, 'spotlight': 1 };
+  function spotlightHtml(s, i) {
+    const pose = (s && s.pose) ? String(s.pose).replace(/^pose-/, '') : POSES[i % POSES.length];
+    const items = Array.isArray(s && s.highlights) ? s.highlights.slice(0, 4) : [];
+    const cardHtml = items.length ? ('<div class="spotlight-card">' + items.map(function (it) {
+      const txt = typeof it === 'string' ? it : (it && it.text ? it.text : '');
+      const ic = (it && typeof it === 'object' && it.icon) ? it.icon : '✓';
+      return '<div class="spotlight-item"><span class="spotlight-check">' + esc(ic) + '</span><span>' + esc(txt) + '</span></div>';
+    }).join('') + '</div>') : '';
+    return '<div class="spotlight-stage' + (items.length ? ' has-card' : '') + '">' +
+      '<div class="spotlight-hero">' +
+        '<div class="spotlight-halo"></div>' +
+        '<div class="spotlight-shadow"></div>' +
+        '<img class="spotlight-mascot" src="../../../assets/mascot/hero-pose-' + esc(pose) + '.png" alt="" ' +
+             'onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src=\'../../../assets/mascot/pose-' + esc(pose) + '.png\';}else{this.style.display=\'none\';}">' +
+      '</div>' +
+      cardHtml +
+    '</div>';
+  }
   const SCREEN_AR = (size === 'iphone69' ? 2796 / 1290 : 16 / 9);   // screen height / width of the raw capture on this canvas
   function layoutOf(s) { return s && LAYOUTS[s.layout] === 1 ? s.layout : ''; }
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
@@ -171,6 +190,7 @@
         (lay === 'zoom' ? lensHtml(s.zoom) : '') +
         '</div>' +
         (lay === 'duo' ? backDeviceHtml(s, i, 'device', 'rawPhoneFallback') : '') +
+        (lay === 'spotlight' ? spotlightHtml(s, i) : '') +
         (A && A.generic ? '<img class="mascot-png" src="../../../assets/mascot/hero-pose-' + POSES[i % POSES.length] + '.png" alt="" onerror="this.style.display=\'none\'">' : '') +
         mascotHtml(A, i) +
         '<div class="brand">' +

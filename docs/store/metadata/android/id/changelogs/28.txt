@@ -1,0 +1,2 @@
+• Penyempurnaan tata letak, kesejajaran kartu & ikon, serta dukungan ukuran font besar (1.3x).
+• Peningkatan stabilitas dan kompatibilitas build Android.

@@ -629,3 +629,89 @@ body.full .cell .tablet-slide { transform: none; }
           mask-image: linear-gradient(to bottom, rgba(0,0,0,.12) 0, rgba(0,0,0,.12) 24%, #000 36%);
 }
 /* hero headline size is driven by fitHeadlines() (1.3x, or 1.1x when 3+ lines) */
+
+/* v14.3 — spotlight layout: Drift-Day-inspired hero mascot + enlarged UI highlight card (no phone bezel) */
+.slide.lay-spotlight .device,
+.slide.lay-spotlight .mascot-png { display: none; }
+.slide.lay-spotlight .headline { font-size: 9.2cqw; }
+.slide.lay-spotlight .subtext { font-size: 3.6cqw; }
+.spotlight-stage {
+  position: relative;
+  z-index: 2;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 2cqh 7cqw 6cqh;
+  gap: 3cqh;
+}
+.spotlight-hero {
+  position: relative;
+  width: 64cqw;
+  height: 64cqw;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.spotlight-stage.has-card .spotlight-hero {
+  width: 50cqw;
+  height: 50cqw;
+}
+.spotlight-halo {
+  position: absolute;
+  inset: 4%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,255,255,0.42) 0%, rgba(255,255,255,0.12) 55%, rgba(255,255,255,0) 75%);
+  pointer-events: none;
+}
+.spotlight-shadow {
+  position: absolute;
+  bottom: 4%;
+  width: 56%;
+  height: 9%;
+  border-radius: 50%;
+  background: rgba(15, 23, 42, 0.16);
+  filter: blur(1.2cqw);
+  pointer-events: none;
+}
+.spotlight-mascot {
+  position: relative;
+  z-index: 2;
+  width: 88%;
+  height: 88%;
+  object-fit: contain;
+}
+.spotlight-card {
+  width: 100%;
+  background: rgba(250, 248, 245, 0.96);
+  color: #14161A;
+  border-radius: 4.5cqw;
+  padding: 3.6cqw 4.8cqw;
+  box-shadow: 0 2.5cqw 6cqw rgba(15, 23, 42, 0.16);
+  display: flex;
+  flex-direction: column;
+  gap: 2.2cqw;
+}
+.spotlight-item {
+  display: flex;
+  align-items: center;
+  gap: 2.8cqw;
+  font-size: 3.6cqw;
+  font-weight: 600;
+  line-height: 1.25;
+}
+.spotlight-check {
+  flex: 0 0 auto;
+  width: 5.4cqw;
+  height: 5.4cqw;
+  border-radius: 50%;
+  background: var(--primary, #0284C7);
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3cqw;
+  font-weight: 700;
+}

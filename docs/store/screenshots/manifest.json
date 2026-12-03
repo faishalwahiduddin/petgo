@@ -1,0 +1,26 @@
+{
+  "app_slug": "petgo",
+  "captured_at": "2026-12-03T11:39:03+07:00",
+  "version_name": "1.7.4",
+  "version_code": 31,
+  "git_commit": "395cb9e40cdb56c5d611da424c7a503625412710",
+  "content_hash": "sha256:09da50b05cf9b5541b679715d0c2d8171204a912e43efb1debba293f6e667cd6",
+  "template_hash": "sha256:77a2e024c9e2aa622d99c756238eb12d2bfd7e58eca94cfd0b48d53fa7e184ad",
+  "platforms": [
+    "android",
+    "tablet7",
+    "tablet10"
+  ],
+  "locales": [
+    "id",
+    "en-US",
+    "ar",
+    "ja-JP",
+    "zh-CN",
+    "es-ES"
+  ],
+  "audit_flags": 0,
+  "permission_dialogs_found": 0,
+  "locale_mismatches_found": 0,
+  "mode": "renderer"
+}

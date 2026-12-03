@@ -127,6 +127,16 @@ void _installDefaultPermissionStubs() {
     const MethodChannel('home_widget/updates'),
     (call) async => null,
   );
+
+  messenger.setMockMethodCallHandler(
+    const MethodChannel('id.faishal.fleet/quick_notif'),
+    (call) async {
+      if (call.method == 'isEnabled' || call.method == 'setEnabled') {
+        return false;
+      }
+      return null;
+    },
+  );
 }
 
 void main() {
@@ -317,4 +327,5 @@ Future<void> _renderOne(WidgetTester tester, StoreDevice device, String lang,
   // Leave the tree before teardown so timers/animations are disposed.
   await tester.pumpWidget(const SizedBox.shrink());
   await tester.pump(const Duration(seconds: 1));
+  await tester.pump(const Duration(seconds: 10));
 }

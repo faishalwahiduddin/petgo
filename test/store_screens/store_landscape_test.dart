@@ -70,8 +70,29 @@ const _landscapes = <_Landscape>[
       top: 24, bottom: 20),
 ];
 
+void _installDefaultHomeWidgetStubs() {
+  final messenger =
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+  messenger.setMockMethodCallHandler(
+    const MethodChannel('home_widget'),
+    (call) async {
+      if (call.method == 'saveWidgetData' || call.method == 'updateWidget') {
+        return true;
+      }
+      return null;
+    },
+  );
+  messenger.setMockMethodCallHandler(
+    const MethodChannel('home_widget/updates'),
+    (call) async => null,
+  );
+}
+
 void main() {
-  setUpAll(storeSetUpAll);
+  setUpAll(() async {
+    _installDefaultHomeWidgetStubs();
+    await storeSetUpAll();
+  });
 
   for (final land in _landscapes) {
     for (var i = 0; i < kStoreRoutes.length; i++) {
