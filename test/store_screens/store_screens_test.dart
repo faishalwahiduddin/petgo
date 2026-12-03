@@ -44,8 +44,96 @@ final DateTime _renderInstant = () {
       .subtract(const Duration(hours: 7));
 }();
 
+/// Installs default method-channel stubs for common permission & notification
+/// plugins so OS/plugin permission prompts never block or appear in store raws.
+/// Per-app `storeSetUpAll` runs after this and may override any channel.
+void _installDefaultPermissionStubs() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  final messenger =
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+
+  messenger.setMockMethodCallHandler(
+    const MethodChannel('flutter.baseflow.com/permissions/methods'),
+    (call) async {
+      switch (call.method) {
+        case 'checkPermissionStatus':
+        case 'checkServiceStatus':
+          return 1; // PermissionStatus.granted
+        case 'requestPermissions':
+          final args = (call.arguments as List?) ?? const [];
+          return <int, int>{for (final p in args) (p as int): 1};
+        case 'shouldShowRequestPermissionRationale':
+          return false;
+        default:
+          return null;
+      }
+    },
+  );
+
+  messenger.setMockMethodCallHandler(
+    const MethodChannel('dexterous.com/flutter/local_notifications'),
+    (call) async {
+      if (call.method == 'getNotificationAppLaunchDetails') {
+        return <String, dynamic>{'notificationLaunchedApp': false};
+      }
+      if (call.method.startsWith('request') || call.method == 'initialize') {
+        return true;
+      }
+      if (call.method == 'pendingNotificationRequests' ||
+          call.method == 'getActiveNotifications') {
+        return <dynamic>[];
+      }
+      return null;
+    },
+  );
+
+  messenger.setMockMethodCallHandler(
+    const MethodChannel('flutter.baseflow.com/geolocator'),
+    (call) async {
+      switch (call.method) {
+        case 'checkPermission':
+        case 'requestPermission':
+          return 3; // LocationPermission.always
+        case 'isLocationServiceEnabled':
+          return true;
+        default:
+          return null;
+      }
+    },
+  );
+
+  messenger.setMockMethodCallHandler(
+    const MethodChannel('app_tracking_transparency'),
+    (call) async {
+      if (call.method == 'getTrackingAuthorizationStatus' ||
+          call.method == 'requestTrackingAuthorization') {
+        return 3; // authorized
+      }
+      return null;
+    },
+  );
+
+  messenger.setMockMethodCallHandler(
+    const MethodChannel('home_widget'),
+    (call) async {
+      if (call.method == 'saveWidgetData' || call.method == 'updateWidget') {
+        return true;
+      }
+      return null;
+    },
+  );
+
+  messenger.setMockMethodCallHandler(
+    const MethodChannel('home_widget/updates'),
+    (call) async => null,
+  );
+}
+
 void main() {
-  setUpAll(storeSetUpAll);
+  setUpAll(() async {
+    _installDefaultPermissionStubs();
+    await storeSetUpAll();
+  });
 
   tearDownAll(() {
     if (_outDir.isEmpty) return;

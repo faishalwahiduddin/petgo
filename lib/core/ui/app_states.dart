@@ -1,5 +1,6 @@
 import 'package:flutter/cupertino.dart';
 
+import 'mascot_scene_box.dart';
 import 'press_scale.dart';
 
 /// Optional localized defaults for [AppLoading] / [AppError].
@@ -182,9 +183,23 @@ class AppEmpty extends StatelessWidget {
   /// content (smaller icon, tighter spacing). Default is the full-screen form.
   final bool dense;
 
+  String get _defaultMascotAsset {
+    if (icon == CupertinoIcons.search) return 'assets/mascot/pose-searching.png';
+    if (icon == CupertinoIcons.moon || icon == CupertinoIcons.moon_zzz) {
+      return 'assets/mascot/pose-sleeping.png';
+    }
+    return 'assets/mascot/pose-empty.png';
+  }
+
   @override
   Widget build(BuildContext context) {
     final gap = dense ? _kSm : _kLg;
+    final mascotSize = dense ? 76.0 : 112.0;
+    final fallbackIcon = Icon(
+      icon,
+      size: dense ? 32 : 48,
+      color: CupertinoColors.tertiaryLabel.resolveFrom(context),
+    );
     return Center(
       child: Padding(
         padding: EdgeInsets.symmetric(
@@ -193,9 +208,20 @@ class AppEmpty extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             iconWidget ??
-                Icon(icon,
-                    size: dense ? 32 : 48,
-                    color: CupertinoColors.tertiaryLabel.resolveFrom(context)),
+                MascotSceneBox(
+                  size: mascotSize,
+                  showHalo: !dense,
+                  accent: dense
+                      ? MascotSceneAccent.none
+                      : MascotSceneAccent.sparkles,
+                  mascot: Image.asset(
+                    _defaultMascotAsset,
+                    width: mascotSize * 0.86,
+                    height: mascotSize * 0.86,
+                    fit: BoxFit.contain,
+                    errorBuilder: (context, error, stackTrace) => fallbackIcon,
+                  ),
+                ),
             SizedBox(height: gap),
             Text(title,
                 textAlign: TextAlign.center,
@@ -259,9 +285,22 @@ class AppError extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(CupertinoIcons.exclamationmark_triangle,
-                size: 44,
-                color: CupertinoColors.systemRed.resolveFrom(context)),
+            MascotSceneBox(
+              size: 108,
+              accentColor: CupertinoColors.systemRed.resolveFrom(context),
+              accent: MascotSceneAccent.none,
+              mascot: Image.asset(
+                'assets/mascot/pose-concerned.png',
+                width: 92,
+                height: 92,
+                fit: BoxFit.contain,
+                errorBuilder: (context, error, stackTrace) => Icon(
+                  CupertinoIcons.exclamationmark_triangle,
+                  size: 44,
+                  color: CupertinoColors.systemRed.resolveFrom(context),
+                ),
+              ),
+            ),
             const SizedBox(height: _kLg),
             Text(message,
                 textAlign: TextAlign.center,

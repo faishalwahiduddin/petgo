@@ -96,15 +96,24 @@ class HomeWidgetService {
       debugPrint('HomeWidgetService.bindDeepLinks initial: $e');
     }
 
-    await _clickSub?.cancel();
-    _clickSub = HomeWidget.widgetClicked.listen(
-      (uri) {
-        if (uri != null) {
-          onRoute(parseRouteFromUri(uri));
-        }
+    try {
+      await _clickSub?.cancel();
+    } catch (_) {}
+    runZonedGuarded(
+      () {
+        _clickSub = HomeWidget.widgetClicked.listen(
+          (uri) {
+            if (uri != null) {
+              onRoute(parseRouteFromUri(uri));
+            }
+          },
+          onError: (Object e) {
+            debugPrint('HomeWidgetService.bindDeepLinks stream: $e');
+          },
+        );
       },
-      onError: (Object e) {
-        debugPrint('HomeWidgetService.bindDeepLinks stream: $e');
+      (Object e, StackTrace _) {
+        debugPrint('HomeWidgetService.bindDeepLinks listen: $e');
       },
     );
   }
