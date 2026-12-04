@@ -70,5 +70,11 @@
 	<array>
 		<string>mailto</string>
 	</array>
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
+	<key>NSCameraUsageDescription</key>
+	<string>PetGo memakai kamera untuk mengambil foto hewan peliharaan dan dokumen kesehatannya. Foto hanya disimpan di perangkat ini.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>PetGo membaca galeri foto agar Anda dapat memilih foto hewan peliharaan. Foto disimpan lokal di perangkat.</string>
 </dict>
 </plist>

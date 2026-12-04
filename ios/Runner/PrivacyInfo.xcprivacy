@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Canonical app-level privacy manifest for the faishal.id Flutter suite.
+  Source of truth: docs/apple-design/canonical/ios/PrivacyInfo.xcprivacy
+  Copy verbatim to <app>/ios/Runner/PrivacyInfo.xcprivacy and add it to the
+  Runner target's "Copy Bundle Resources" phase (scripts/add-privacy-manifest.rb).
+
+  Why every array is empty — this is the accurate declaration, not a stub:
+
+  * NSPrivacyTracking / NSPrivacyTrackingDomains
+    No app in the suite links an ad or attribution SDK, and the Flutter apps
+    carry no GA4 (only the Astro/Vite web properties do). Nothing is tracked
+    across apps or websites owned by other companies.
+
+  * NSPrivacyCollectedDataTypes
+    Apple defines "collect" as transmitting data off device where the developer
+    or a partner can access it beyond servicing the request in real time. These
+    apps have no backend and no account system — all user data lives in
+    SharedPreferences and local JSON on device. Even the location-using apps
+    qualify: shalat computes prayer times and qibla bearing on device, and
+    metadatacam burns coordinates into the photo's own pixels and saves it to
+    the local gallery. Nothing is transmitted for retention.
+
+  * NSPrivacyAccessedAPITypes
+    Required-reason APIs are reached only through plugins, and each plugin
+    ships its own manifest inside its bundle (verified: shared_preferences_
+    foundation declares NSPrivacyAccessedAPICategoryUserDefaults reason 1C8F.1;
+    geolocator_apple, camera_avfoundation, gal, share_plus, package_info_plus,
+    permission_handler_apple and geocoding_ios all ship one too). Apple
+    aggregates every manifest in the bundle, so the app target must declare
+    only what its OWN code calls directly — and ios/Runner contains just the
+    stock Flutter AppDelegate/SceneDelegate, which calls none.
+
+  If an app ever gains analytics, a backend, an account, or direct native code
+  touching a required-reason API, this file must be updated FOR THAT APP and it
+  stops being a verbatim copy — note the divergence in the app's own CLAUDE.md.
+-->
+<plist version="1.0">
+<dict>
+	<key>NSPrivacyTracking</key>
+	<false/>
+	<key>NSPrivacyTrackingDomains</key>
+	<array/>
+	<key>NSPrivacyCollectedDataTypes</key>
+	<array/>
+	<key>NSPrivacyAccessedAPITypes</key>
+	<array/>
+</dict>
+</plist>
