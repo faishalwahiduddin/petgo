@@ -10,7 +10,8 @@
 - **Platform & jalankan**: Flutter Web (Cloudflare Pages `petgo-faishal` → https://petgo.faishal.id) + Android + iOS. `flutter run -d chrome` untuk web, `flutter run -d <device>` untuk mobile. applicationId: `id.faishal.petgo`.
 - **Branch**: `main` = default dan rilis.
 - **Cek**: `flutter analyze && flutter test` sebelum commit — wajib nol peringatan.
-- **CLI**: `gh-faishal` (remote `faishalwahiduddin/petgo`) dan `wrangler-faishal` — jangan bare `gh`/`wrangler`.
+- **CLI**: `gh-faishal` (remote `faishalwahiduddin/petgo`) dan `wrangler-faishal` — jangan bare `gh`/`wrangler`/`cf`.
+- `cf-faishal` — CLI resmi Cloudflare (token sama): DNS, setelan zone/SSL, WAF, cache purge, API apa pun. Deploy/dev tetap `wrangler-faishal`. Jangan pakai `cf` polos. Lihat `~/ops/system/tools/cf.md`.
 - **Validasi (§VAL)**: Di setiap project tanpa kecuali, setiap input, form, dan mutation wajib divalidasi di frontend dan backend.
 - **Versi (§VER)**: bump via `python3 ../tools/bump_version.py petgo patch` (atau `minor`/`major`) sebelum commit kode di `lib/`/`assets`/platform. SSOT = `pubspec.yaml`; UI pakai `package_info_plus`. Detail: [`../../CLAUDE.md` §VER](../../CLAUDE.md#versioning-ver).
 - **Larangan**: Jangan menjalankan dev server (`flutter run`) atau `flutter build` kecuali diminta secara eksplisit oleh pengguna.
