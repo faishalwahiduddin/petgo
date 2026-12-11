@@ -1,1 +1,1 @@
-Jadwal makan hewan, buku vaksin, obat kutu cacing, dan log berat anabul offline.
+Buku kesehatan anabul: jadwal vaksin, obat cacing, dokter hewan, & berat badan.
