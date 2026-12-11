@@ -35,5 +35,3 @@ Muchas apps de mascotas te piden cuenta, vincularte a una clínica o pagar una s
 PetGo es un registro personal, no consejo veterinario. Sigue siempre las indicaciones de tu veterinario sobre vacunas, medicamentos y tratamientos.
 
 Descarga PetGo y añade a tu primera mascota en menos de un minuto.
-
-Forma parte de las apps de faishal.id.

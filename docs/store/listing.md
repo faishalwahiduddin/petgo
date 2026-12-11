@@ -60,8 +60,6 @@ PetGo adalah alat pencatat pribadi, bukan pengganti saran dokter hewan. Untuk va
 
 Unduh PetGo dan tambahkan anabul pertamamu dalam waktu kurang dari semenit.
 
-Bagian dari aplikasi faishal.id.
-
 </details>
 
 **Release notes** — versionCode 11 (40/500)
@@ -133,8 +131,6 @@ PetGo is a personal log, not veterinary advice. Always follow your vet's guidanc
 
 Download PetGo and add your first pet in under a minute.
 
-Part of the faishal.id apps.
-
 </details>
 
 **Release notes** — versionCode 11 (47/500)
@@ -205,8 +201,6 @@ PetGo سجل صحي ودفتر رعاية لحيوانك الأليف: القط�
 PetGo أداة تسجيل شخصية وليس بديلًا عن نصيحة الطبيب البيطري. اتبع دائمًا توجيهات طبيبك البيطري في التطعيمات والأدوية والعلاج.
 
 نزّل PetGo وأضف حيوانك الأول في أقل من دقيقة.
-
-جزء من تطبيقات faishal.id.
 
 </details>
 
@@ -425,8 +419,6 @@ PetGo es un registro personal, no consejo veterinario. Sigue siempre las indicac
 
 Descarga PetGo y añade a tu primera mascota en menos de un minuto.
 
-Forma parte de las apps de faishal.id.
-
 </details>
 
 **Release notes** — versionCode 11 (47/500)
@@ -443,4 +435,3 @@ Forma parte de las apps de faishal.id.
 2. **Calendarios** — Vacunas y revisiones periódicas
 3. **Día a día** — Comida, paseos e higiene
 4. **Documentos** — Cartilla de vacunación local
-

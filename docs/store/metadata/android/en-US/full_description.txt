@@ -35,5 +35,3 @@ Many pet apps want an account, a linked clinic or a subscription. PetGo is a pla
 PetGo is a personal log, not veterinary advice. Always follow your vet's guidance on vaccines, medicine and treatment.
 
 Download PetGo and add your first pet in under a minute.
-
-Part of the faishal.id apps.

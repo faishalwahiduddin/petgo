@@ -35,5 +35,3 @@ Banyak aplikasi hewan meminta akun, menghubungkan ke klinik tertentu, atau berla
 PetGo adalah alat pencatat pribadi, bukan pengganti saran dokter hewan. Untuk vaksin, obat, dan pengobatan, selalu ikuti arahan dokter hewan kamu.
 
 Unduh PetGo dan tambahkan anabul pertamamu dalam waktu kurang dari semenit.
-
-Bagian dari aplikasi faishal.id.
