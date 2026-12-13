@@ -60,6 +60,8 @@ PetGo adalah alat pencatat pribadi, bukan pengganti saran dokter hewan. Untuk va
 
 Unduh PetGo dan tambahkan anabul pertamamu dalam waktu kurang dari semenit.
 
+Dikembangkan oleh faishal.id.
+
 </details>
 
 **Release notes** — versionCode 11 (40/500)
@@ -130,6 +132,8 @@ Many pet apps want an account, a linked clinic or a subscription. PetGo is a pla
 PetGo is a personal log, not veterinary advice. Always follow your vet's guidance on vaccines, medicine and treatment.
 
 Download PetGo and add your first pet in under a minute.
+
+Developed by faishal.id.
 
 </details>
 
@@ -202,6 +206,8 @@ PetGo أداة تسجيل شخصية وليس بديلًا عن نصيحة ال�
 
 نزّل PetGo وأضف حيوانك الأول في أقل من دقيقة.
 
+من تطوير faishal.id.
+
 </details>
 
 **Release notes** — versionCode 11 (47/500)
@@ -273,7 +279,7 @@ PetGo は個人用の記録アプリであり、獣医師による診断や助�
 
 PetGo をダウンロードして、1分以内に最初のペットを登録しましょう。
 
-faishal.id アプリシリーズのひとつです。
+開発元：faishal.id
 
 </details>
 
@@ -346,7 +352,7 @@ PetGo 是个人记录工具，不能替代兽医的诊断和建议。关于疫�
 
 下载 PetGo，一分钟内就能添加第一只宠物。
 
-faishal.id 系列应用之一。
+由 faishal.id 开发。
 
 </details>
 
@@ -418,6 +424,8 @@ Muchas apps de mascotas te piden cuenta, vincularte a una clínica o pagar una s
 PetGo es un registro personal, no consejo veterinario. Sigue siempre las indicaciones de tu veterinario sobre vacunas, medicamentos y tratamientos.
 
 Descarga PetGo y añade a tu primera mascota en menos de un minuto.
+
+Desarrollado por faishal.id.
 
 </details>
 
