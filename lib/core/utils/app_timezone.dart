@@ -41,6 +41,9 @@ const List<({String iana, String? shortLabel})> kCuratedZones = [
   (iana: 'Asia/Kuala_Lumpur', shortLabel: null),
   (iana: 'Asia/Dubai', shortLabel: null),
   (iana: 'Europe/London', shortLabel: null),
+  (iana: 'Europe/Berlin', shortLabel: null),
+  (iana: 'Europe/Paris', shortLabel: null),
+  (iana: 'Europe/Warsaw', shortLabel: null),
   (iana: 'America/New_York', shortLabel: null),
   (iana: 'Etc/UTC', shortLabel: null),
 ];

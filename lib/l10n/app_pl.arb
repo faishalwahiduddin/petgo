@@ -1,0 +1,218 @@
+{
+  "@@locale": "pl",
+  "appTitle": "PetGo",
+  "appTagline": "Profile pupili, terminarz opieki i dziennik",
+  "navPets": "Pupile",
+  "navCare": "Opieka",
+  "navDaily": "Dziennik",
+  "navDocs": "Dokumenty",
+  "navSettings": "Ustawienia",
+  "onboardingHeadline": "PetGo",
+  "onboardingDescription": "Zarządzaj profilami pupili, kalendarzem szczepień i odrobaczania, wizytami u weterynarza oraz codzienną opieką — w pełni offline.\n\nBez konta. Dane nigdy nie opuszczają urządzenia.",
+  "onboardingContinue": "Rozumiem — dalej",
+  "onbSkip": "Pomiń",
+  "onbNext": "Dalej",
+  "onbGetStarted": "Rozpocznij",
+  "onbSlide1Title": "Profile pupili",
+  "onbSlide1Sub": "Psy, koty i inne zwierzęta",
+  "onbSlide1Badge": "100% offline i prywatnie",
+  "onbSlide2Title": "Terminarz opieki",
+  "onbSlide2Sub": "Szczepienia, odrobaczanie, kleszcze i pielęgnacja",
+  "onbSlide2Badge": "Lokalne przypomnienia",
+  "onbSlide3Title": "Dziennik codzienny",
+  "onbSlide3Sub": "Posiłki, spacery i kuweta",
+  "onbSlide3Badge": "Bez reklam i bez konta",
+  "onbSlide4Title": "Lokalne dokumenty",
+  "onbSlide4Sub": "Książeczka zdrowia i recepty zawsze pod ręką",
+  "onbSlide4Badge": "Dane na urządzeniu",
+  "onbPrivacyHeadline": "Prywatność i praca offline",
+  "onbPrivacyDetail": "Wszystkie dane pozostają bezpieczne na urządzeniu, bez śledzenia.",
+  "loadingLabel": "Wczytywanie…",
+  "homeActivePet": "Aktywny pupil",
+  "homeNoPets": "Brak pupili. Dodaj najpierw profil.",
+  "homeDueSoon": "Wkrótce termin",
+  "homeNoDue": "Brak pilnych zadań.",
+  "homeAllPets": "Wszystkie pupile",
+  "actionAddPet": "Dodaj pupila",
+  "actionAddSchedule": "Dodaj termin",
+  "actionAddVet": "Zapisz wizytę",
+  "actionAddWeight": "Zapisz wagę",
+  "actionAddDoc": "Dodaj dokument",
+  "actionSave": "Zapisz",
+  "actionCancel": "Anuluj",
+  "speciesDog": "Pies",
+  "speciesCat": "Kot",
+  "speciesBird": "Ptak",
+  "speciesRabbit": "Królik",
+  "speciesOther": "Inne",
+  "fieldPetName": "Imię",
+  "fieldSpecies": "Gatunek",
+  "fieldBreed": "Rasa",
+  "fieldWeightKg": "Waga (kg)",
+  "fieldTitle": "Tytuł",
+  "fieldIntervalMonths": "Co ile (mies.)",
+  "fieldClinic": "Przychodnia weterynaryjna",
+  "fieldMedication": "Lek",
+  "careSchedulesTitle": "Harmonogram opieki",
+  "vetLogsTitle": "Wizyty u weterynarza i leki",
+  "careEmptySchedules": "Brak zaplanowanych terminów.",
+  "careEmptyVet": "Brak wpisów z wizyt.",
+  "careVaccine": "Szczepienie",
+  "careDeworm": "Odrobaczanie",
+  "careFlea": "Pchły i kleszcze",
+  "careGrooming": "Pielęgnacja",
+  "careOther": "Inne",
+  "everyMonths": "co {months} mies.",
+  "@everyMonths": {
+    "placeholders": {
+      "months": {
+        "type": "int"
+      }
+    }
+  },
+  "daysRemaining": "za {days} dni",
+  "@daysRemaining": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "urgencyOverdue": "Po terminie",
+  "dailyQuickAdd": "Szybki wpis",
+  "dailyTimeline": "Oś czasu",
+  "dailyEmpty": "Brak wpisów dziennych.",
+  "dailyFeed": "Karmienie",
+  "dailyWalk": "Spacer",
+  "dailyLitter": "Kuweta",
+  "dailyOther": "Inne",
+  "weightHistory": "Historia wagi",
+  "docsEmpty": "Brak dokumentów.",
+  "docVaccineCard": "Książeczka szczepień",
+  "docPrescription": "Recepta",
+  "docInsurance": "Ubezpieczenie",
+  "docOther": "Inne",
+  "settingsLanguage": "Język",
+  "settingsPets": "Profile pupili",
+  "settingsBackup": "Kopia zapasowa",
+  "settingsVersion": "Wersja",
+  "tileExportBackup": "Eksportuj kopię",
+  "tileImportBackup": "Importuj kopię",
+  "snackbarImportSuccess": "Kopia zapasowa zaimportowana",
+  "errorPetNameRequired": "Imię musi mieć co najmniej 2 znaki",
+  "errorPetNameTooLong": "Imię jest za długie",
+  "errorWeightInvalid": "Nieprawidłowa waga",
+  "errorMinOnePet": "Wymagany co najmniej jeden profil",
+  "errorTitleRequired": "Tytuł jest wymagany",
+  "errorIntervalRequired": "Odstęp musi wynosić co najmniej 1 miesiąc",
+  "errorBackupNotPetGo": "Ten plik nie jest kopią zapasową PetGo",
+  "actionEditPet": "Edytuj pupila",
+  "actionMarkDone": "Oznacz jako wykonane",
+  "actionEditSchedule": "Edytuj termin",
+  "actionEditVet": "Edytuj wizytę",
+  "actionEditDoc": "Edytuj dokument",
+  "actionAttachFile": "Załącz plik",
+  "fieldOptional": "Opcjonalnie",
+  "fieldDateOfBirth": "Data urodzenia",
+  "fieldLastDone": "Ostatnio wykonano",
+  "fieldCost": "Koszt",
+  "fieldNotes": "Notatki",
+  "fieldDate": "Data",
+  "fieldExpires": "Ważne do",
+  "docHasFile": "Załączono plik",
+  "settingsReminders": "Przypomnienia o opiece",
+  "settingsRemindersSubtitle": "Powiadamiaj przed nadchodzącym terminem",
+  "commercialContactTitle": "Użytek komercyjny",
+  "@commercialContactTitle": {
+    "description": "Title of the commercial use contact card in Settings"
+  },
+  "commercialContactDesc": "Potrzebujesz licencji komercyjnej, wersji white-label lub modyfikacji? Skontaktuj się z nami.",
+  "@commercialContactDesc": {
+    "description": "Description of the commercial use contact card"
+  },
+  "acquireAppTitle": "Przejmij tę aplikację",
+  "@acquireAppTitle": {
+    "description": "Title of the app acquisition contact card in Settings"
+  },
+  "acquireAppDesc": "Zainteresowany zakupem tej aplikacji wraz z kodem źródłowym i zasobami? Porozmawiajmy.",
+  "@acquireAppDesc": {
+    "description": "Description of the app acquisition contact card"
+  },
+  "contactEmailCopied": "Skopiowano adres e-mail: contact@faishal.id",
+  "@contactEmailCopied": {
+    "description": "Snackbar shown when the contact email is copied because no mail app could be opened"
+  },
+  "licenseUsageTitle": "Licencja użytkowania",
+  "@licenseUsageTitle": {
+    "description": "Title of the usage license card in Settings"
+  },
+  "licenseUsageNotice": "Do bezpłatnego użytku osobistego i niekomercyjnego.",
+  "@licenseUsageNotice": {
+    "description": "Usage license notice text"
+  },
+  "licenseBadgeText": "Prywatne i non-profit",
+  "@licenseBadgeText": {
+    "description": "Badge text of the usage license card"
+  },
+  "dialogDeletePetTitle": "Usunąć {petName}?",
+  "@dialogDeletePetTitle": {
+    "placeholders": {
+      "petName": {
+        "type": "String"
+      }
+    }
+  },
+  "dialogDeletePetMessage": "Usunąć {petName} oraz powiązane wpisy ({count})? Tej operacji nie można cofnąć.",
+  "@dialogDeletePetMessage": {
+    "placeholders": {
+      "petName": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dialogDeleteRecordTitle": "Usunąć wpis?",
+  "dialogDeleteRecordMessage": "Czy na pewno chcesz usunąć ten wpis?",
+  "actionDelete": "Usuń",
+  "actionUndo": "Cofnij",
+  "snackbarDeleted": "Usunięto",
+  "snackbarRecordDeleted": "Wpis usunięty",
+  "snackbarDailyLogDeleted": "Wpis dzienny usunięty",
+  "snackbarScheduleDone": "{title} oznaczono jako wykonane",
+  "@snackbarScheduleDone": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "snackbarQuickLogDone": "Zapisano: {label}",
+  "@snackbarQuickLogDone": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "snackbarSaved": "Zapisano pomyślnie",
+  "fieldTotalCost": "Łączny koszt weterynarza: {cost}",
+  "@fieldTotalCost": {
+    "placeholders": {
+      "cost": {
+        "type": "String"
+      }
+    }
+  },
+  "errorCostInvalid": "Nieprawidłowa kwota",
+  "settingsTheme": "Motyw",
+  "themeSystem": "Systemowy",
+  "themeLight": "Jasny",
+  "themeDark": "Ciemny",
+  "notificationPermissionTitle": "Przypomnienia o opiece",
+  "notificationPermissionMessage": "PetGo potrzebuje zgody na powiadomienia, aby przypominać na czas o szczepieniach i opiece.",
+  "actionAllow": "Zezwól",
+  "actionNotNow": "Nie teraz",
+  "notificationPermissionDenied": "Odmówiono zgody na powiadomienia. Możesz ją włączyć w ustawieniach urządzenia."
+}

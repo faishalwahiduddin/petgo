@@ -5,6 +5,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:petgo/l10n/app_localizations.dart';
 
 import '../../core/constants/app_colors.dart';
+import '../../core/ml/pet_doc_ocr_parser.dart';
+import '../../core/ml/platform_ml_bridge.dart';
 import '../../core/ui/app_icon.dart';
 import '../../core/ui/fleet_sheet.dart';
 import '../../core/ui/app_states.dart';
@@ -145,6 +147,29 @@ class DocsScreen extends ConsumerWidget {
                   style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 18),
                 ),
                 const SizedBox(height: 16),
+                if (PlatformMlBridge.instance.isSupported) ...[
+                  OutlinedButton.icon(
+                    onPressed: () async {
+                      final rawText =
+                          await PlatformMlBridge.instance.scanAndRecognizeText();
+                      if (rawText == null || rawText.trim().isEmpty) return;
+                      final parsed = PetDocOcrParser.parseDocument(rawText);
+                      setModal(() {
+                        if (parsed.title != null &&
+                            titleCtrl.text.trim().isEmpty) {
+                          titleCtrl.text = parsed.title!;
+                        }
+                        if (parsed.kind != null) kind = parsed.kind!;
+                        if (parsed.expiresAt != null) {
+                          expires = parsed.expiresAt;
+                        }
+                      });
+                    },
+                    icon: const Icon(Icons.document_scanner_outlined, size: 18),
+                    label: const Text('Scan Buku Vaksin / Resep (OCR)'),
+                  ),
+                  const SizedBox(height: 12),
+                ],
                 TextFormField(
                   controller: titleCtrl,
                   decoration: InputDecoration(labelText: l10n.fieldTitle),

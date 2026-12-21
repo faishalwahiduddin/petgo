@@ -49,6 +49,12 @@ android {
 
     buildTypes {
         release {
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro"
+            )
             // Uses the upload keystore from android/key.properties when present
             // (see store/signing/SIGNING.md); falls back to debug signing so
             // `flutter run --release` still works before the keystore is set up.

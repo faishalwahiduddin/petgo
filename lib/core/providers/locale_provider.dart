@@ -13,6 +13,9 @@ const supportedLocales = [
   Locale('zh'),
   Locale('ja'),
   Locale('es'),
+  Locale('de'),
+  Locale('fr'),
+  Locale('pl'),
 ];
 
 class LocaleNotifier extends Notifier<Locale> {

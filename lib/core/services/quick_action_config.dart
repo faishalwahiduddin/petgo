@@ -36,14 +36,14 @@ void wireQuickActionRouter(GoRouter router) {
 }
 
 const Map<String, Map<String, String>> _kQuickActionLabelL10n = {
-  'Pets': {'ar': 'الحيوانات', 'en': 'Pets', 'es': 'Mascotas', 'id': 'Hewan', 'ja': 'ペット', 'jv': 'Kewan', 'su': 'Sasatoan', 'zh': '宠物'},
-  'Care': {'ar': 'الرعاية', 'en': 'Care', 'es': 'Cuidado', 'id': 'Perawatan', 'ja': 'ケア', 'jv': 'Perawatan', 'su': 'Perawatan', 'zh': '护理'},
-  'Daily': {'ar': 'يومي', 'en': 'Daily', 'es': 'Diario', 'id': 'Harian', 'ja': '毎日', 'jv': 'Saben Dina', 'su': 'Sapopoé', 'zh': '每日'},
-  'Docs': {'ar': 'المستندات', 'en': 'Docs', 'es': 'Documentos', 'id': 'Dokumen', 'ja': '書類', 'jv': 'Dokumèn', 'su': 'Dokumén', 'zh': '文档'},
+  'Pets': {'ar': 'الحيوانات', 'de': 'Tiere', 'en': 'Pets', 'es': 'Mascotas', 'fr': 'Animaux', 'id': 'Hewan', 'ja': 'ペット', 'jv': 'Kewan', 'pl': 'Pupile', 'su': 'Sasatoan', 'zh': '宠物'},
+  'Care': {'ar': 'الرعاية', 'de': 'Pflege', 'en': 'Care', 'es': 'Cuidado', 'fr': 'Soins', 'id': 'Perawatan', 'ja': 'ケア', 'jv': 'Perawatan', 'pl': 'Opieka', 'su': 'Perawatan', 'zh': '护理'},
+  'Daily': {'ar': 'يومي', 'de': 'Alltag', 'en': 'Daily', 'es': 'Diario', 'fr': 'Quotidien', 'id': 'Harian', 'ja': '毎日', 'jv': 'Saben Dina', 'pl': 'Dziennik', 'su': 'Sapopoé', 'zh': '每日'},
+  'Docs': {'ar': 'المستندات', 'de': 'Dokumente', 'en': 'Docs', 'es': 'Documentos', 'fr': 'Documents', 'id': 'Dokumen', 'ja': '書類', 'jv': 'Dokumèn', 'pl': 'Dokumenty', 'su': 'Dokumén', 'zh': '文档'},
 };
 
-const Map<String, String> _kSwitchTitleL10n = {'ar': 'شريط الإجراءات السريعة', 'en': 'Quick Actions Bar', 'es': 'Barra de acciones rápidas', 'id': 'Bilah Aksi Cepat', 'ja': 'クイックアクションバー', 'jv': 'Bilah Tumindak Cepet', 'su': 'Bilah Aksi Gancang', 'zh': '快捷操作栏'};
-const Map<String, String> _kSwitchSubtitleL10n = {'ar': 'تثبيت 4 اختصارات في لوحة إشعارات أندرويد', 'en': 'Pin 4 shortcuts in the Android notification shade', 'es': 'Fija 4 accesos directos en el panel de notificaciones de Android', 'id': 'Sematkan 4 pintasan di panel notifikasi Android', 'ja': 'Androidの通知シェードに4つのショートカットを固定', 'jv': 'Semataké 4 pintasan ing panel notifikasi Android', 'su': 'Sematkeun 4 potong kompas di panel béwara Android', 'zh': '在 Android 通知栏固定 4 个快捷方式'};
+const Map<String, String> _kSwitchTitleL10n = {'ar': 'شريط الإجراءات السريعة', 'de': 'Schnellaktionsleiste', 'en': 'Quick Actions Bar', 'es': 'Barra de acciones rápidas', 'fr': 'Barre d\'actions rapides', 'id': 'Bilah Aksi Cepat', 'ja': 'クイックアクションバー', 'jv': 'Bilah Tumindak Cepet', 'pl': 'Pasek szybkich akcji', 'su': 'Bilah Aksi Gancang', 'zh': '快捷操作栏'};
+const Map<String, String> _kSwitchSubtitleL10n = {'ar': 'تثبيت 4 اختصارات في لوحة إشعارات أندرويد', 'de': '4 Verknüpfungen in der Android-Benachrichtigungsleiste anheften', 'en': 'Pin 4 shortcuts in the Android notification shade', 'es': 'Fija 4 accesos directos en el panel de notificaciones de Android', 'fr': 'Épingler 4 raccourcis dans le volet de notifications Android', 'id': 'Sematkan 4 pintasan di panel notifikasi Android', 'ja': 'Androidの通知シェードに4つのショートカットを固定', 'jv': 'Semataké 4 pintasan ing panel notifikasi Android', 'pl': 'Przypnij 4 skróty w panelu powiadomień Androida', 'su': 'Sematkeun 4 potong kompas di panel béwara Android', 'zh': '在 Android 通知栏固定 4 个快捷方式'};
 
 List<QuickNotifAction> localizedQuickNotifActions(String languageCode) {
   return kQuickNotifActions

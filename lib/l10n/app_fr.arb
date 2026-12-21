@@ -1,0 +1,218 @@
+{
+  "@@locale": "fr",
+  "appTitle": "PetGo",
+  "appTagline": "Profils d'animaux, soins et suivi quotidien",
+  "navPets": "Animaux",
+  "navCare": "Soins",
+  "navDaily": "Quotidien",
+  "navDocs": "Documents",
+  "navSettings": "Paramètres",
+  "onboardingHeadline": "PetGo",
+  "onboardingDescription": "Gérez les profils de vos animaux, les rappels de vaccins et vermifuges, les visites vétérinaires et le suivi quotidien — entièrement hors ligne.\n\nSans compte. Vos données ne quittent jamais votre appareil.",
+  "onboardingContinue": "Compris — continuer",
+  "onbSkip": "Passer",
+  "onbNext": "Suivant",
+  "onbGetStarted": "Commencer",
+  "onbSlide1Title": "Profils d'animaux",
+  "onbSlide1Sub": "Chiens, chats et autres compagnons",
+  "onbSlide1Badge": "100 % hors ligne et privé",
+  "onbSlide2Title": "Calendrier de soins",
+  "onbSlide2Sub": "Vaccins, vermifuge, antipuces et toilettage",
+  "onbSlide2Badge": "Rappels locaux",
+  "onbSlide3Title": "Journal quotidien",
+  "onbSlide3Sub": "Repas, promenades et litière",
+  "onbSlide3Badge": "Sans pub, sans compte",
+  "onbSlide4Title": "Documents locaux",
+  "onbSlide4Sub": "Carnet de santé et ordonnances bien rangés",
+  "onbSlide4Badge": "Stocké sur l'appareil",
+  "onbPrivacyHeadline": "Confidentialité et hors ligne garantis",
+  "onbPrivacyDetail": "Toutes vos données restent en sécurité sur votre appareil, sans aucun traceur.",
+  "loadingLabel": "Chargement…",
+  "homeActivePet": "Animal actif",
+  "homeNoPets": "Aucun animal pour l'instant. Ajoutez d'abord un profil.",
+  "homeDueSoon": "À prévoir bientôt",
+  "homeNoDue": "Aucun soin urgent.",
+  "homeAllPets": "Tous les animaux",
+  "actionAddPet": "Ajouter un animal",
+  "actionAddSchedule": "Ajouter un rappel",
+  "actionAddVet": "Noter une visite véto",
+  "actionAddWeight": "Noter le poids",
+  "actionAddDoc": "Ajouter un document",
+  "actionSave": "Enregistrer",
+  "actionCancel": "Annuler",
+  "speciesDog": "Chien",
+  "speciesCat": "Chat",
+  "speciesBird": "Oiseau",
+  "speciesRabbit": "Lapin",
+  "speciesOther": "Autre",
+  "fieldPetName": "Nom",
+  "fieldSpecies": "Espèce",
+  "fieldBreed": "Race",
+  "fieldWeightKg": "Poids (kg)",
+  "fieldTitle": "Titre",
+  "fieldIntervalMonths": "Intervalle (mois)",
+  "fieldClinic": "Clinique vétérinaire",
+  "fieldMedication": "Traitement",
+  "careSchedulesTitle": "Rappels de soins",
+  "vetLogsTitle": "Visites vétérinaires & traitements",
+  "careEmptySchedules": "Aucun rappel programmé.",
+  "careEmptyVet": "Aucune visite vétérinaire enregistrée.",
+  "careVaccine": "Vaccin",
+  "careDeworm": "Vermifuge",
+  "careFlea": "Antipuces & tiques",
+  "careGrooming": "Toilettage",
+  "careOther": "Autre",
+  "everyMonths": "tous les {months} mois",
+  "@everyMonths": {
+    "placeholders": {
+      "months": {
+        "type": "int"
+      }
+    }
+  },
+  "daysRemaining": "dans {days} j",
+  "@daysRemaining": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "urgencyOverdue": "En retard",
+  "dailyQuickAdd": "Ajout rapide",
+  "dailyTimeline": "Historique",
+  "dailyEmpty": "Aucune entrée aujourd'hui.",
+  "dailyFeed": "Repas",
+  "dailyWalk": "Promenade",
+  "dailyLitter": "Litière",
+  "dailyOther": "Autre",
+  "weightHistory": "Suivi du poids",
+  "docsEmpty": "Aucun document.",
+  "docVaccineCard": "Carnet de vaccination",
+  "docPrescription": "Ordonnance",
+  "docInsurance": "Assurance",
+  "docOther": "Autre",
+  "settingsLanguage": "Langue",
+  "settingsPets": "Profils d'animaux",
+  "settingsBackup": "Sauvegarde",
+  "settingsVersion": "Version",
+  "tileExportBackup": "Exporter la sauvegarde",
+  "tileImportBackup": "Importer une sauvegarde",
+  "snackbarImportSuccess": "Sauvegarde importée avec succès",
+  "errorPetNameRequired": "Le nom doit contenir au moins 2 caractères",
+  "errorPetNameTooLong": "Le nom est trop long",
+  "errorWeightInvalid": "Poids invalide",
+  "errorMinOnePet": "Au moins un profil d'animal requis",
+  "errorTitleRequired": "Le titre est requis",
+  "errorIntervalRequired": "L'intervalle doit être d'au moins 1 mois",
+  "errorBackupNotPetGo": "Ce fichier n'est pas une sauvegarde PetGo",
+  "actionEditPet": "Modifier l'animal",
+  "actionMarkDone": "Marquer comme fait",
+  "actionEditSchedule": "Modifier le rappel",
+  "actionEditVet": "Modifier la visite véto",
+  "actionEditDoc": "Modifier le document",
+  "actionAttachFile": "Joindre un fichier",
+  "fieldOptional": "Facultatif",
+  "fieldDateOfBirth": "Date de naissance",
+  "fieldLastDone": "Dernière fois",
+  "fieldCost": "Coût",
+  "fieldNotes": "Notes",
+  "fieldDate": "Date",
+  "fieldExpires": "Expire le",
+  "docHasFile": "Fichier joint",
+  "settingsReminders": "Rappels de soins",
+  "settingsRemindersSubtitle": "Alerter avant l'échéance d'un soin",
+  "commercialContactTitle": "Usage commercial",
+  "@commercialContactTitle": {
+    "description": "Title of the commercial use contact card in Settings"
+  },
+  "commercialContactDesc": "Besoin d'une licence commerciale, d'une marque blanche ou de personnalisation ? Contactez-nous.",
+  "@commercialContactDesc": {
+    "description": "Description of the commercial use contact card"
+  },
+  "acquireAppTitle": "Acquérir cette application",
+  "@acquireAppTitle": {
+    "description": "Title of the app acquisition contact card in Settings"
+  },
+  "acquireAppDesc": "Intéressé par l'acquisition de cette application avec son code source et ses ressources ? Parlons-en.",
+  "@acquireAppDesc": {
+    "description": "Description of the app acquisition contact card"
+  },
+  "contactEmailCopied": "Adresse e-mail copiée : contact@faishal.id",
+  "@contactEmailCopied": {
+    "description": "Snackbar shown when the contact email is copied because no mail app could be opened"
+  },
+  "licenseUsageTitle": "Licence d'utilisation",
+  "@licenseUsageTitle": {
+    "description": "Title of the usage license card in Settings"
+  },
+  "licenseUsageNotice": "Utilisation libre à des fins personnelles et non lucratives.",
+  "@licenseUsageNotice": {
+    "description": "Usage license notice text"
+  },
+  "licenseBadgeText": "Personnel & Non lucratif",
+  "@licenseBadgeText": {
+    "description": "Badge text of the usage license card"
+  },
+  "dialogDeletePetTitle": "Supprimer {petName} ?",
+  "@dialogDeletePetTitle": {
+    "placeholders": {
+      "petName": {
+        "type": "String"
+      }
+    }
+  },
+  "dialogDeletePetMessage": "Supprimer {petName} et ses {count} enregistrements associés ? Cette action est irréversible.",
+  "@dialogDeletePetMessage": {
+    "placeholders": {
+      "petName": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dialogDeleteRecordTitle": "Supprimer l'entrée ?",
+  "dialogDeleteRecordMessage": "Voulez-vous vraiment supprimer cette entrée ?",
+  "actionDelete": "Supprimer",
+  "actionUndo": "Annuler",
+  "snackbarDeleted": "Supprimé",
+  "snackbarRecordDeleted": "Entrée supprimée",
+  "snackbarDailyLogDeleted": "Entrée quotidienne supprimée",
+  "snackbarScheduleDone": "{title} marqué comme fait",
+  "@snackbarScheduleDone": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "snackbarQuickLogDone": "{label} enregistré",
+  "@snackbarQuickLogDone": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "snackbarSaved": "Enregistré avec succès",
+  "fieldTotalCost": "Coût vétérinaire total : {cost}",
+  "@fieldTotalCost": {
+    "placeholders": {
+      "cost": {
+        "type": "String"
+      }
+    }
+  },
+  "errorCostInvalid": "Montant invalide",
+  "settingsTheme": "Thème",
+  "themeSystem": "Système",
+  "themeLight": "Clair",
+  "themeDark": "Sombre",
+  "notificationPermissionTitle": "Rappels de soins",
+  "notificationPermissionMessage": "PetGo a besoin de l'autorisation de notification pour vous rappeler à temps les vaccins et soins de vos animaux.",
+  "actionAllow": "Autoriser",
+  "actionNotNow": "Plus tard",
+  "notificationPermissionDenied": "Autorisation de notification refusée. Vous pouvez l'activer dans les réglages de l'appareil."
+}

@@ -12,7 +12,7 @@ const bool kStoreDemo = bool.fromEnvironment('STORE_DEMO');
 const String kStoreDemoLocale = String.fromEnvironment('STORE_DEMO_LOCALE');
 
 const _kSeeded = 'store_demo_seeded';
-const _langs = {'id', 'en', 'ar', 'ja', 'zh', 'es'};
+const _langs = {'id', 'en', 'ar', 'ja', 'zh', 'es', 'de', 'fr', 'pl'};
 
 /// Language used for seed text: saved locale, else device locale. Regional
 /// languages without seed text (jv, su) fall back to Indonesian.
@@ -26,14 +26,27 @@ String seedLang(LocalStorageService s) {
 }
 
 class DemoText {
-  const DemoText(this.id, this.en, this.ar, this.ja, this.zh, this.es);
-  final String id, en, ar, ja, zh, es;
+  const DemoText(
+    this.id,
+    this.en,
+    this.ar,
+    this.ja,
+    this.zh,
+    this.es,
+    this.de,
+    this.fr,
+    this.pl,
+  );
+  final String id, en, ar, ja, zh, es, de, fr, pl;
   String of(String lang) => switch (lang) {
     'id' => id,
     'ar' => ar,
     'ja' => ja,
     'zh' => zh,
     'es' => es,
+    'de' => de,
+    'fr' => fr,
+    'pl' => pl,
     _ => en,
   };
 }
@@ -45,6 +58,9 @@ const _rabies = DemoText(
   '狂犬病ワクチン',
   '狂犬病疫苗',
   'Vacuna antirrábica',
+  'Tollwutimpfung',
+  'Vaccin contre la rage',
+  'Szczepienie przeciw wściekliźnie',
 );
 const _deworm = DemoText(
   'Obat cacing',
@@ -53,6 +69,9 @@ const _deworm = DemoText(
   '駆虫薬',
   '驱虫',
   'Desparasitación',
+  'Entwurmung',
+  'Vermifuge',
+  'Odrobaczanie',
 );
 const _flea = DemoText(
   'Obat kutu & pinjal',
@@ -61,6 +80,9 @@ const _flea = DemoText(
   'ノミ・ダニ予防',
   '驱跳蚤和蜱虫',
   'Antipulgas y garrapatas',
+  'Floh- & Zeckenschutz',
+  'Antipuces et tiques',
+  'Ochrona przed pchłami i kleszczami',
 );
 const _groom = DemoText(
   'Grooming',
@@ -69,6 +91,9 @@ const _groom = DemoText(
   'トリミング',
   '美容护理',
   'Peluquería',
+  'Fellpflege',
+  'Toilettage',
+  'Pielęgnacja',
 );
 const _felv = DemoText(
   'Vaksin tahunan kucing',
@@ -77,6 +102,9 @@ const _felv = DemoText(
   '猫の年次ワクチン',
   '猫年度疫苗',
   'Vacuna anual felina',
+  'Jährliche Katzenimpfung',
+  'Vaccin annuel du chat',
+  'Roczne szczepienie kota',
 );
 const _feedAm = DemoText(
   'Makan pagi',
@@ -85,6 +113,9 @@ const _feedAm = DemoText(
   '朝ごはん',
   '早餐',
   'Desayuno',
+  'Morgenfütterung',
+  'Repas du matin',
+  'Poranne karmienie',
 );
 const _feedPm = DemoText(
   'Makan sore',
@@ -93,6 +124,9 @@ const _feedPm = DemoText(
   '夕ごはん',
   '晚餐',
   'Cena',
+  'Abendfütterung',
+  'Repas du soir',
+  'Wieczorne karmienie',
 );
 const _parkWalk = DemoText(
   'Jalan di taman',
@@ -101,6 +135,9 @@ const _parkWalk = DemoText(
   '公園の散歩',
   '公园散步',
   'Paseo por el parque',
+  'Spaziergang im Park',
+  'Promenade au parc',
+  'Spacer w parku',
 );
 const _litter = DemoText(
   'Ganti pasir',
@@ -109,6 +146,9 @@ const _litter = DemoText(
   'トイレ掃除',
   '更换猫砂',
   'Arena cambiada',
+  'Katzenstreu gewechselt',
+  'Litière changée',
+  'Wymieniono żwirek',
 );
 const _checkup = DemoText(
   'Pemeriksaan rutin',
@@ -117,6 +157,9 @@ const _checkup = DemoText(
   '定期健診',
   '常规检查',
   'Revisión de rutina',
+  'Routineuntersuchung',
+  'Bilan de routine',
+  'Rutynowe badanie',
 );
 const _skin = DemoText(
   'Iritasi kulit ringan',
@@ -125,6 +168,9 @@ const _skin = DemoText(
   '軽い皮膚の炎症',
   '轻微皮肤过敏',
   'Irritación leve de la piel',
+  'Leichte Hautreizung',
+  'Légère irritation cutanée',
+  'Łagodne podrażnienie skóry',
 );
 const _dental = DemoText(
   'Pembersihan gigi',
@@ -133,6 +179,9 @@ const _dental = DemoText(
   '歯のクリーニング',
   '洁牙',
   'Limpieza dental',
+  'Zahnreinigung',
+  'Détartrage',
+  'Czyszczenie zębów',
 );
 const _boost = DemoText(
   'Vaksin booster',
@@ -141,6 +190,9 @@ const _boost = DemoText(
   '追加ワクチン',
   '加强疫苗',
   'Vacuna de refuerzo',
+  'Auffrischungsimpfung',
+  'Rappel de vaccin',
+  'Szczepienie przypominające',
 );
 const _clinic = DemoText(
   'Klinik Hewan Sehat',
@@ -149,6 +201,9 @@ const _clinic = DemoText(
   'ハッピーポーズ動物病院',
   '快乐爪爪宠物诊所',
   'Clínica Patitas Felices',
+  'Kleintierpraxis Sonnenschein',
+  'Clinique Vétérinaire des Lilas',
+  'Przychodnia Cztery Łapy',
 );
 const _medSkin = DemoText(
   'Salep antijamur 7 hari',
@@ -157,6 +212,9 @@ const _medSkin = DemoText(
   '抗真菌軟膏（7日間）',
   '抗真菌药膏（7天）',
   'Pomada antifúngica 7 días',
+  'Antimykotische Salbe (7 Tage)',
+  'Pommade antifongique (7 jours)',
+  'Maść przeciwgrzybicza (7 dni)',
 );
 const _noteCheck = DemoText(
   'Berat badan ideal, gigi bersih.',
@@ -165,6 +223,9 @@ const _noteCheck = DemoText(
   '体重は適正、歯もきれい。',
   '体重正常，牙齿干净。',
   'Peso saludable y dientes limpios.',
+  'Idealgewicht, saubere Zähne.',
+  'Poids idéal, dents propres.',
+  'Prawidłowa waga, czyste zęby.',
 );
 const _noteSkin = DemoText(
   'Kontrol ulang jika belum membaik.',
@@ -173,6 +234,9 @@ const _noteSkin = DemoText(
   '改善しなければ再診。',
   '若未好转请复诊。',
   'Revisar de nuevo si no mejora.',
+  'Nachkontrolle, falls keine Besserung eintritt.',
+  'Contrôle si aucune amélioration.',
+  'Kontrola, jeśli nie będzie poprawy.',
 );
 const _docCard = DemoText(
   'Kartu vaksin Milo',
@@ -181,6 +245,9 @@ const _docCard = DemoText(
   'ミロのワクチン手帳',
   'Milo 疫苗本',
   'Cartilla de vacunas de Milo',
+  'Milos EU-Heimtierausweis',
+  'Carnet de vaccination de Milo',
+  'Książeczka szczepień Milo',
 );
 const _docInsurance = DemoText(
   'Asuransi hewan',
@@ -189,6 +256,9 @@ const _docInsurance = DemoText(
   'ペット保険証券',
   '宠物保险单',
   'Póliza de seguro de mascota',
+  'Tierkrankenversicherung',
+  'Assurance santé animale',
+  'Polisa ubezpieczenia pupila',
 );
 const _docRx = DemoText(
   'Resep dokter hewan',
@@ -197,6 +267,9 @@ const _docRx = DemoText(
   '獣医の処方箋',
   '兽医处方',
   'Receta veterinaria',
+  'Tierärztliches Rezept',
+  'Ordonnance vétérinaire',
+  'Recepta weterynaryjna',
 );
 const _docChip = DemoText(
   'Sertifikat microchip Luna',
@@ -205,6 +278,9 @@ const _docChip = DemoText(
   'ルナのマイクロチップ証明書',
   'Luna 芯片证书',
   'Certificado de microchip de Luna',
+  'Lunas Mikrochip-Zertifikat',
+  'Certificat de puce électronique de Luna',
+  'Certyfikat mikroczipa Luny',
 );
 const _mixed = DemoText(
   'Campuran',
@@ -213,6 +289,9 @@ const _mixed = DemoText(
   'ミックス',
   '混种',
   'Mestizo',
+  'Mischling',
+  'Croisé',
+  'Mieszaniec',
 );
 const _shorthair = DemoText(
   'Domestik',
@@ -221,6 +300,9 @@ const _shorthair = DemoText(
   '短毛種',
   '短毛猫',
   'Pelo corto doméstico',
+  'Europäisch Kurzhaar',
+  'Européen à poil court',
+  'Kot europejski krótkowłosy',
 );
 
 class StoreDemoSeeder {

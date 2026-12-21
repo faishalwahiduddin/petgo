@@ -1,0 +1,218 @@
+{
+  "@@locale": "de",
+  "appTitle": "PetGo",
+  "appTagline": "Tierprofile, Pflegepläne & Tagesprotokoll",
+  "navPets": "Tiere",
+  "navCare": "Pflege",
+  "navDaily": "Alltag",
+  "navDocs": "Dokumente",
+  "navSettings": "Einstellungen",
+  "onboardingHeadline": "PetGo",
+  "onboardingDescription": "Verwalte Tierprofile, Impf- und Entwurmungspläne, Tierarztbesuche sowie den Alltag — komplett offline.\n\nKein Konto nötig. Deine Daten verlassen niemals dein Gerät.",
+  "onboardingContinue": "Verstanden — weiter",
+  "onbSkip": "Überspringen",
+  "onbNext": "Weiter",
+  "onbGetStarted": "Jetzt starten",
+  "onbSlide1Title": "Tierprofile",
+  "onbSlide1Sub": "Hunde, Katzen und weitere Tiere",
+  "onbSlide1Badge": "100 % offline & privat",
+  "onbSlide2Title": "Pflegepläne",
+  "onbSlide2Sub": "Impfungen, Entwurmung, Flohschutz & Fellpflege",
+  "onbSlide2Badge": "Lokale Erinnerungen",
+  "onbSlide3Title": "Tagesprotokoll",
+  "onbSlide3Sub": "Fütterung, Gassi und Katzentoilette",
+  "onbSlide3Badge": "Keine Werbung, kein Konto",
+  "onbSlide4Title": "Lokale Dokumente",
+  "onbSlide4Sub": "Impfpass und Rezepte sicher aufbewahrt",
+  "onbSlide4Badge": "Daten auf dem Gerät",
+  "onbPrivacyHeadline": "Datenschutz & Offline garantiert",
+  "onbPrivacyDetail": "Alle Daten bleiben sicher auf deinem Gerät — ganz ohne Tracker.",
+  "loadingLabel": "Wird geladen…",
+  "homeActivePet": "Aktives Tier",
+  "homeNoPets": "Noch keine Tiere. Füge zuerst ein Profil hinzu.",
+  "homeDueSoon": "Bald fällig",
+  "homeNoDue": "Keine dringenden Termine.",
+  "homeAllPets": "Alle Tiere",
+  "actionAddPet": "Tier hinzufügen",
+  "actionAddSchedule": "Termin hinzufügen",
+  "actionAddVet": "Tierarztbesuch erfassen",
+  "actionAddWeight": "Gewicht erfassen",
+  "actionAddDoc": "Dokument hinzufügen",
+  "actionSave": "Speichern",
+  "actionCancel": "Abbrechen",
+  "speciesDog": "Hund",
+  "speciesCat": "Katze",
+  "speciesBird": "Vogel",
+  "speciesRabbit": "Kaninchen",
+  "speciesOther": "Sonstige",
+  "fieldPetName": "Name",
+  "fieldSpecies": "Tierart",
+  "fieldBreed": "Rasse",
+  "fieldWeightKg": "Gewicht (kg)",
+  "fieldTitle": "Titel",
+  "fieldIntervalMonths": "Intervall (Monate)",
+  "fieldClinic": "Tierarztpraxis",
+  "fieldMedication": "Medikament",
+  "careSchedulesTitle": "Pflegepläne",
+  "vetLogsTitle": "Tierarztbesuche & Medikamente",
+  "careEmptySchedules": "Noch keine Pflegepläne.",
+  "careEmptyVet": "Noch keine Tierarzt-Einträge.",
+  "careVaccine": "Impfung",
+  "careDeworm": "Entwurmung",
+  "careFlea": "Floh- & Zeckenschutz",
+  "careGrooming": "Fellpflege",
+  "careOther": "Sonstiges",
+  "everyMonths": "alle {months} Mon.",
+  "@everyMonths": {
+    "placeholders": {
+      "months": {
+        "type": "int"
+      }
+    }
+  },
+  "daysRemaining": "noch {days} Tage",
+  "@daysRemaining": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "urgencyOverdue": "Überfällig",
+  "dailyQuickAdd": "Schnelleintrag",
+  "dailyTimeline": "Verlauf",
+  "dailyEmpty": "Noch keine Tageseinträge.",
+  "dailyFeed": "Fütterung",
+  "dailyWalk": "Gassi",
+  "dailyLitter": "Katzenstreu",
+  "dailyOther": "Sonstiges",
+  "weightHistory": "Gewichtsverlauf",
+  "docsEmpty": "Noch keine Dokumente.",
+  "docVaccineCard": "Impfpass",
+  "docPrescription": "Rezept",
+  "docInsurance": "Tierversicherung",
+  "docOther": "Sonstiges",
+  "settingsLanguage": "Sprache",
+  "settingsPets": "Tierprofile",
+  "settingsBackup": "Datensicherung",
+  "settingsVersion": "Version",
+  "tileExportBackup": "Sicherung exportieren",
+  "tileImportBackup": "Sicherung importieren",
+  "snackbarImportSuccess": "Sicherung erfolgreich importiert",
+  "errorPetNameRequired": "Name muss mindestens 2 Zeichen lang sein",
+  "errorPetNameTooLong": "Name ist zu lang",
+  "errorWeightInvalid": "Ungültiges Gewicht",
+  "errorMinOnePet": "Mindestens ein Tierprofil erforderlich",
+  "errorTitleRequired": "Titel ist erforderlich",
+  "errorIntervalRequired": "Intervall muss mindestens 1 Monat betragen",
+  "errorBackupNotPetGo": "Datei ist keine gültige PetGo-Sicherung",
+  "actionEditPet": "Tier bearbeiten",
+  "actionMarkDone": "Als erledigt markieren",
+  "actionEditSchedule": "Plan bearbeiten",
+  "actionEditVet": "Tierarztbesuch bearbeiten",
+  "actionEditDoc": "Dokument bearbeiten",
+  "actionAttachFile": "Datei anhängen",
+  "fieldOptional": "Optional",
+  "fieldDateOfBirth": "Geburtsdatum",
+  "fieldLastDone": "Zuletzt erledigt",
+  "fieldCost": "Kosten",
+  "fieldNotes": "Notizen",
+  "fieldDate": "Datum",
+  "fieldExpires": "Ablaufdatum",
+  "docHasFile": "Datei angehängt",
+  "settingsReminders": "Pflege-Erinnerungen",
+  "settingsRemindersSubtitle": "Vor fälligen Terminen benachrichtigen",
+  "commercialContactTitle": "Kommerzielle Nutzung",
+  "@commercialContactTitle": {
+    "description": "Title of the commercial use contact card in Settings"
+  },
+  "commercialContactDesc": "Benötigst du eine kommerzielle Lizenz, White-Label oder Anpassung? Schreib uns.",
+  "@commercialContactDesc": {
+    "description": "Description of the commercial use contact card"
+  },
+  "acquireAppTitle": "Diese App erwerben",
+  "@acquireAppTitle": {
+    "description": "Title of the app acquisition contact card in Settings"
+  },
+  "acquireAppDesc": "Interesse am Erwerb dieser App inklusive Quellcode und Assets? Lass uns sprechen.",
+  "@acquireAppDesc": {
+    "description": "Description of the app acquisition contact card"
+  },
+  "contactEmailCopied": "E-Mail-Adresse kopiert: contact@faishal.id",
+  "@contactEmailCopied": {
+    "description": "Snackbar shown when the contact email is copied because no mail app could be opened"
+  },
+  "licenseUsageTitle": "Nutzungslizenz",
+  "@licenseUsageTitle": {
+    "description": "Title of the usage license card in Settings"
+  },
+  "licenseUsageNotice": "Frei nutzbar für persönliche und gemeinnützige Zwecke.",
+  "@licenseUsageNotice": {
+    "description": "Usage license notice text"
+  },
+  "licenseBadgeText": "Privat & Gemeinnützig",
+  "@licenseBadgeText": {
+    "description": "Badge text of the usage license card"
+  },
+  "dialogDeletePetTitle": "{petName} löschen?",
+  "@dialogDeletePetTitle": {
+    "placeholders": {
+      "petName": {
+        "type": "String"
+      }
+    }
+  },
+  "dialogDeletePetMessage": "{petName} und {count} zugehörige Einträge löschen? Dies kann nicht rückgängig gemacht werden.",
+  "@dialogDeletePetMessage": {
+    "placeholders": {
+      "petName": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dialogDeleteRecordTitle": "Eintrag löschen?",
+  "dialogDeleteRecordMessage": "Möchtest du diesen Eintrag wirklich löschen?",
+  "actionDelete": "Löschen",
+  "actionUndo": "Rückgängig",
+  "snackbarDeleted": "Gelöscht",
+  "snackbarRecordDeleted": "Eintrag gelöscht",
+  "snackbarDailyLogDeleted": "Tageseintrag gelöscht",
+  "snackbarScheduleDone": "{title} als erledigt markiert",
+  "@snackbarScheduleDone": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "snackbarQuickLogDone": "{label} erfasst",
+  "@snackbarQuickLogDone": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "snackbarSaved": "Erfolgreich gespeichert",
+  "fieldTotalCost": "Tierarztkosten gesamt: {cost}",
+  "@fieldTotalCost": {
+    "placeholders": {
+      "cost": {
+        "type": "String"
+      }
+    }
+  },
+  "errorCostInvalid": "Ungültiger Betrag",
+  "settingsTheme": "Design",
+  "themeSystem": "Systemstandard",
+  "themeLight": "Hell",
+  "themeDark": "Dunkel",
+  "notificationPermissionTitle": "Pflege-Erinnerungen",
+  "notificationPermissionMessage": "PetGo benötigt die Benachrichtigungsberechtigung, um dich rechtzeitig an Impfungen und Pflegetermine zu erinnern.",
+  "actionAllow": "Erlauben",
+  "actionNotNow": "Später",
+  "notificationPermissionDenied": "Benachrichtigungsberechtigung abgelehnt. Du kannst sie in den Geräteeinstellungen aktivieren."
+}

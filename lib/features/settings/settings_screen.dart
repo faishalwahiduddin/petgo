@@ -337,6 +337,9 @@ class SettingsScreen extends ConsumerWidget {
         'zh' => '中文',
         'ja' => '日本語',
         'es' => 'Español',
+        'de' => 'Deutsch',
+        'fr' => 'Français',
+        'pl' => 'Polski',
         _ => l.languageCode.toUpperCase(),
       };
 
