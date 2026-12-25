@@ -218,7 +218,7 @@ void main() {
     test('FLOW-SET-01-T02 cadangan milik app lain, tanpa hewan, atau JSON mentah ditolak', () async {
       final s = await _storage();
       expect(await s.importBackupString(FleetBackupCodec.encode(appTag: 'GARAGEGO', data: {})), 'errorBackupNotPetGo');
-      expect(await s.importBackupString(FleetBackupCodec.encode(appTag: 'PETGO', data: {'app': 'petgo', 'pets': []})), 'errorBackupNoPets');
+      expect(await s.importBackupString(FleetBackupCodec.encode(appTag: 'PETGO', data: {'app': 'petgo', 'pets': <dynamic>[]})), 'errorBackupNoPets');
       expect(await s.importBackupString('{"pets":[]}'), isNotNull);
     });
 
