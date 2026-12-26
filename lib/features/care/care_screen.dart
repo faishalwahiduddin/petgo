@@ -290,8 +290,7 @@ class CareScreen extends ConsumerWidget {
                 ),
                 const SizedBox(height: 12),
                 DropdownButtonFormField<CareKind>(
-                  // ignore: deprecated_member_use
-                  value: kind,
+                  initialValue: kind,
                   items: CareKind.values
                       .map(
                         (k) => DropdownMenuItem(

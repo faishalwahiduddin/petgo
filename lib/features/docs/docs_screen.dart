@@ -179,8 +179,7 @@ class DocsScreen extends ConsumerWidget {
                 ),
                 const SizedBox(height: 12),
                 DropdownButtonFormField<DocKind>(
-                  // ignore: deprecated_member_use
-                  value: kind,
+                  initialValue: kind,
                   items: DocKind.values
                       .map(
                         (k) => DropdownMenuItem(

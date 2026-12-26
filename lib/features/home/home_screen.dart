@@ -65,8 +65,7 @@ class HomeScreen extends ConsumerWidget {
             )
           else
             DropdownButtonFormField<String>(
-              // ignore: deprecated_member_use
-              value: active?.id,
+              initialValue: active?.id,
               items: pets
                   .map(
                     (p) => DropdownMenuItem(
@@ -293,8 +292,7 @@ class HomeScreen extends ConsumerWidget {
                       ),
                       const SizedBox(height: 8),
                       DropdownButtonFormField<PetSpecies>(
-                        // ignore: deprecated_member_use
-                        value: species,
+                        initialValue: species,
                         items: PetSpecies.values
                             .map(
                               (s) => DropdownMenuItem(
