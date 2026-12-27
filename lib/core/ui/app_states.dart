@@ -164,6 +164,7 @@ class AppEmpty extends StatelessWidget {
     this.actionColor,
     this.actionLabelColor,
     this.dense = false,
+    this.mascotPose,
   });
 
   final IconData icon;
@@ -183,7 +184,13 @@ class AppEmpty extends StatelessWidget {
   /// content (smaller icon, tighter spacing). Default is the full-screen form.
   final bool dense;
 
-  String get _defaultMascotAsset {
+  /// Mascot pose to show, without prefix or extension (e.g. `celebrating` for
+  /// `assets/mascot/pose-celebrating.png`). Set it when the emptiness is good
+  /// news; the default `empty` pose looks worried.
+  final String? mascotPose;
+
+  String get _mascotAsset {
+    if (mascotPose != null) return 'assets/mascot/pose-$mascotPose.png';
     if (icon == CupertinoIcons.search) return 'assets/mascot/pose-searching.png';
     if (icon == CupertinoIcons.moon || icon == CupertinoIcons.moon_zzz) {
       return 'assets/mascot/pose-sleeping.png';
@@ -194,7 +201,9 @@ class AppEmpty extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final gap = dense ? _kSm : _kLg;
-    final mascotSize = dense ? 76.0 : 112.0;
+    // Landscape phones have no height to spare.
+    final short = MediaQuery.sizeOf(context).height < 500;
+    final mascotSize = dense ? (short ? 76.0 : 120.0) : (short ? 112.0 : 176.0);
     final fallbackIcon = Icon(
       icon,
       size: dense ? 32 : 48,
@@ -215,7 +224,7 @@ class AppEmpty extends StatelessWidget {
                       ? MascotSceneAccent.none
                       : MascotSceneAccent.sparkles,
                   mascot: Image.asset(
-                    _defaultMascotAsset,
+                    _mascotAsset,
                     width: mascotSize * 0.86,
                     height: mascotSize * 0.86,
                     fit: BoxFit.contain,

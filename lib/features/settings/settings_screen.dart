@@ -302,6 +302,15 @@ class SettingsScreen extends ConsumerWidget {
               ScaffoldMessenger.of(context).showSnackBar(
                 SnackBar(content: Text(l10n.snackbarImportSuccess)),
               );
+              final schedules = ref.read(careSchedulesProvider);
+              final enabled = ref.read(remindersEnabledProvider);
+              if (enabled && schedules.isNotEmpty) {
+                await CareReminderService.instance.requestPermission();
+              }
+              await CareReminderService.instance.reschedule(
+                schedules,
+                enabled: enabled,
+              );
             },
           ),
           const SizedBox(height: 10),

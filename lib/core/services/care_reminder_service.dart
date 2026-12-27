@@ -21,10 +21,12 @@ class CareReminderService {
     try {
       tzdata.initializeTimeZones();
       const android = AndroidInitializationSettings('@mipmap/ic_launcher');
+      // Never prompt at launch: requestPermission() asks once the user saves a
+      // schedule or turns reminders on.
       const ios = DarwinInitializationSettings(
-        requestAlertPermission: !kStoreDemo,
-        requestBadgePermission: !kStoreDemo,
-        requestSoundPermission: !kStoreDemo,
+        requestAlertPermission: false,
+        requestBadgePermission: false,
+        requestSoundPermission: false,
       );
       await _plugin.initialize(
         settings: const InitializationSettings(android: android, iOS: ios),
@@ -39,7 +41,7 @@ class CareReminderService {
   }
 
   Future<bool> requestPermission() async {
-    if (kIsWeb) return false;
+    if (kIsWeb || kStoreDemo) return false;
     try {
       switch (defaultTargetPlatform) {
         case TargetPlatform.android:

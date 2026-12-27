@@ -205,10 +205,12 @@ class CareScreen extends ConsumerWidget {
   }
 
   Future<void> _resyncReminders(WidgetRef ref) async {
-    await CareReminderService.instance.reschedule(
-      ref.read(careSchedulesProvider),
-      enabled: ref.read(remindersEnabledProvider),
-    );
+    final schedules = ref.read(careSchedulesProvider);
+    final enabled = ref.read(remindersEnabledProvider);
+    if (enabled && schedules.isNotEmpty) {
+      await CareReminderService.instance.requestPermission();
+    }
+    await CareReminderService.instance.reschedule(schedules, enabled: enabled);
   }
 
   Color _urgencyColor(BuildContext context, ScheduleUrgency urgency) {

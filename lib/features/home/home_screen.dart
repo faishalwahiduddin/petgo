@@ -57,7 +57,7 @@ class HomeScreen extends ConsumerWidget {
           const SizedBox(height: 8),
           if (pets.isEmpty)
             AppEmpty(
-              iconWidget: const AppIcon('pet_paw', color: AppColors.primary, size: 48),
+              mascotPose: 'welcome',
               title: l10n.homeNoPets,
               actionLabel: l10n.actionAddPet,
               onAction: () => _showPetEditor(context, ref),
@@ -125,6 +125,7 @@ class HomeScreen extends ConsumerWidget {
             AppEmpty(
               dense: true,
               icon: Icons.event_available_outlined,
+              mascotPose: 'celebrating',
               title: l10n.homeNoDue,
             )
           else
