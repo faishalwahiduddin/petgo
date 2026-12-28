@@ -7,7 +7,7 @@ This file provides guidance to Gemini / Antigravity when working in this reposit
 ## Quick Commands
 ```bash
 flutter test                                                # Run all tests
-flutter analyze                                             # Static analysis (run before committing)
+flutter analyze                                             # Seluruh app, sebelum rilis. Per perubahan: flutter analyze <path yang diubah>
 flutter build web --release                                 # Production web build
 flutter build appbundle --release                           # Android App Bundle
 ```
@@ -17,5 +17,5 @@ flutter build appbundle --release                           # Android App Bundle
 - Subdomain: https://petgo.faishal.id
 - Application ID: `id.faishal.petgo`
 - Clean architecture: MVVM + Riverpod + GoRouter (feature-first).
-- Always run `flutter test` and `flutter analyze` before committing.
+- Before committing run `flutter analyze <changed paths>` and `flutter test <related tests>`; the whole app only before a release.
 - Respect fleet conventions from `../AGENTS.md`.

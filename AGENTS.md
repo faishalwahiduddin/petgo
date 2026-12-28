@@ -9,7 +9,7 @@
 - **App**: `petgo` (PetGo) — Pet manager: profil hewan, jadwal perawatan (vaksin/cacing/flea/grooming), kunjungan vet, log harian, berat, dan dokumen lokal. **Tanpa backend, tanpa akun.** Offline-first.
 - **Platform & jalankan**: Flutter Web (Cloudflare Pages `petgo-faishal` → https://petgo.faishal.id) + Android + iOS. `flutter run -d chrome` untuk web, `flutter run -d <device>` untuk mobile. applicationId: `id.faishal.petgo`.
 - **Branch**: `main` = default dan rilis.
-- **Cek**: `flutter analyze && flutter test` sebelum commit — wajib nol peringatan.
+- **Cek**: hanya yang berubah, sekali sebelum commit: `flutter analyze <path yang diubah>` lalu `flutter test <tes terkait>`. Seluruh app (`flutter analyze && flutter test`) hanya sebelum rilis atau bila `pubspec.yaml`, `analysis_options.yaml` atau kode bersama berubah — wajib nol peringatan.
 - **CLI**: `gh-faishal` (remote `faishalwahiduddin/petgo`) dan `wrangler-faishal` — jangan bare `gh`/`wrangler`/`cf`.
 - `cf-faishal` — CLI resmi Cloudflare (token sama): DNS, setelan zone/SSL, WAF, cache purge, API apa pun. Deploy/dev tetap `wrangler-faishal`. Jangan pakai `cf` polos. Lihat `~/ops/system/tools/cf.md`.
 - **Validasi (§VAL)**: Di setiap project tanpa kecuali, setiap input, form, dan mutation wajib divalidasi di frontend dan backend.
