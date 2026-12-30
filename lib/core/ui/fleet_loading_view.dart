@@ -1,18 +1,19 @@
 import 'dart:math' as math;
 import 'dart:ui';
 import 'package:flutter/material.dart';
-import '../../l10n/app_localizations.dart';
 
-/// Emil Kowalski style fast perceived loading indicator and state switcher.
+/// Fast perceived loading indicator respecting reduced motion and l10n labels.
 class FleetLoadingView extends StatefulWidget {
   const FleetLoadingView({
     super.key,
     this.message,
+    this.semanticLabel,
     this.color,
     this.size = 32.0,
   });
 
   final String? message;
+  final String? semanticLabel;
   final Color? color;
   final double size;
 
@@ -27,11 +28,22 @@ class _FleetLoadingViewState extends State<FleetLoadingView>
   @override
   void initState() {
     super.initState();
-    // Emil Kowalski rule: Fast-spinning spinner improves perceived speed
     _controller = AnimationController(
       vsync: this,
       duration: const Duration(milliseconds: 700),
-    )..repeat();
+    );
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final disableMotion =
+        MediaQuery.maybeOf(context)?.disableAnimations ?? false;
+    if (disableMotion) {
+      if (_controller.isAnimating) _controller.stop();
+    } else if (!_controller.isAnimating) {
+      _controller.repeat();
+    }
   }
 
   @override
@@ -42,14 +54,15 @@ class _FleetLoadingViewState extends State<FleetLoadingView>
 
   @override
   Widget build(BuildContext context) {
-    final effectiveColor =
-        widget.color ?? Theme.of(context).colorScheme.primary;
-    final l10n = AppLocalizations.of(context)!;
+    final cs = Theme.of(context).colorScheme;
+    final effectiveColor = widget.color ?? cs.primary;
     final isDark = Theme.of(context).brightness == Brightness.dark;
+    final disableMotion =
+        MediaQuery.maybeOf(context)?.disableAnimations ?? false;
 
     return Center(
       child: Semantics(
-        label: widget.message ?? l10n.loadingLabel,
+        label: widget.semanticLabel ?? widget.message ?? 'Loading...',
         liveRegion: true,
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -58,7 +71,7 @@ class _FleetLoadingViewState extends State<FleetLoadingView>
               animation: _controller,
               builder: (context, child) {
                 return Transform.rotate(
-                  angle: _controller.value * 2 * math.pi,
+                  angle: disableMotion ? 0 : _controller.value * 2 * math.pi,
                   child: CustomPaint(
                     size: Size(widget.size, widget.size),
                     painter: _FleetSpinnerPainter(
@@ -75,18 +88,34 @@ class _FleetLoadingViewState extends State<FleetLoadingView>
               const SizedBox(height: 16),
               Text(
                 widget.message!,
-                style: TextStyle(
-                  fontSize: 14,
+                style: (Theme.of(context).textTheme.bodyMedium ??
+                        const TextStyle(fontSize: 14))
+                    .copyWith(
                   fontWeight: FontWeight.w500,
-                  color: isDark
-                      ? Colors.white.withValues(alpha: 0.7)
-                      : Colors.black.withValues(alpha: 0.6),
+                  color: cs.onSurfaceVariant,
                 ),
               ),
             ],
           ],
         ),
       ),
+    );
+  }
+}
+
+/// Compact 16dp inline spinner for button/row actions.
+class FleetInlineSpinner extends StatelessWidget {
+  const FleetInlineSpinner({super.key, this.color, this.size = 16});
+
+  final Color? color;
+  final double size;
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      width: size,
+      height: size,
+      child: FleetLoadingView(color: color, size: size),
     );
   }
 }
@@ -106,14 +135,12 @@ class _FleetSpinnerPainter extends CustomPainter {
     final center = Offset(size.width / 2, size.height / 2);
     final radius = (size.width - strokeWidth) / 2;
 
-    // Track
     final trackPaint = Paint()
       ..color = trackColor
       ..style = PaintingStyle.stroke
       ..strokeWidth = strokeWidth;
     canvas.drawCircle(center, radius, trackPaint);
 
-    // Active arc with round cap
     final activePaint = Paint()
       ..color = color
       ..style = PaintingStyle.stroke
@@ -134,7 +161,8 @@ class _FleetSpinnerPainter extends CustomPainter {
       oldDelegate.color != color || oldDelegate.trackColor != trackColor;
 }
 
-/// Shimmer card for skeleton loading states.
+/// Brand-tinted shimmer card for skeleton loading states.
+/// Stops repeating animation when `MediaQuery.disableAnimations` is true.
 class FleetShimmerCard extends StatefulWidget {
   const FleetShimmerCard({
     super.key,
@@ -161,7 +189,19 @@ class _FleetShimmerCardState extends State<FleetShimmerCard>
     _controller = AnimationController(
       vsync: this,
       duration: const Duration(milliseconds: 1100),
-    )..repeat();
+    );
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final disableMotion =
+        MediaQuery.maybeOf(context)?.disableAnimations ?? false;
+    if (disableMotion) {
+      if (_controller.isAnimating) _controller.stop();
+    } else if (!_controller.isAnimating) {
+      _controller.repeat();
+    }
   }
 
   @override
@@ -172,13 +212,28 @@ class _FleetShimmerCardState extends State<FleetShimmerCard>
 
   @override
   Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
     final isDark = Theme.of(context).brightness == Brightness.dark;
+    final disableMotion =
+        MediaQuery.maybeOf(context)?.disableAnimations ?? false;
+
     final baseColor = isDark
-        ? Colors.white.withValues(alpha: 0.05)
-        : Colors.black.withValues(alpha: 0.04);
+        ? Colors.white.withValues(alpha: 0.06)
+        : Colors.black.withValues(alpha: 0.045);
     final highlightColor = isDark
-        ? Colors.white.withValues(alpha: 0.12)
-        : Colors.black.withValues(alpha: 0.08);
+        ? Color.lerp(Colors.white, cs.primary, 0.25)!.withValues(alpha: 0.12)
+        : Color.lerp(Colors.black, cs.primary, 0.35)!.withValues(alpha: 0.075);
+
+    if (disableMotion) {
+      return Container(
+        width: widget.width,
+        height: widget.height,
+        decoration: BoxDecoration(
+          color: baseColor,
+          borderRadius: BorderRadius.circular(widget.borderRadius),
+        ),
+      );
+    }
 
     return AnimatedBuilder(
       animation: _controller,
@@ -201,7 +256,6 @@ class _FleetShimmerCardState extends State<FleetShimmerCard>
 }
 
 /// Blur-masked crossfade between loading and loaded state.
-/// Emil Kowalski principle: Blur bridges the visual gap between two states.
 class FleetStateSwitcher extends StatelessWidget {
   const FleetStateSwitcher({
     super.key,

@@ -1,14 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import 'package:petgo/l10n/app_localizations.dart';
 
-import '../../core/constants/app_colors.dart';
-import '../../core/ui/app_icon.dart';
-import '../../core/ui/glass_bar.dart';
+import '../../core/ui/branded_bottom_nav.dart';
 
-/// Height of the Material 3 [NavigationBar] drawn over tab pages (extendBody):
-/// tab-page FABs pad by this so the bar does not cover them.
-const kShellNavBarHeight = 80.0;
+/// Height of the bottom bar kept in sync with screen FAB clearance.
+const kShellNavBarHeight = 68.0;
 
 class NavigationShell extends StatelessWidget {
   const NavigationShell({super.key, required this.navigationShell});
@@ -16,6 +14,7 @@ class NavigationShell extends StatelessWidget {
   final StatefulNavigationShell navigationShell;
 
   void _onTap(int index) {
+    HapticFeedback.selectionClick();
     navigationShell.goBranch(
       index,
       initialLocation: index == navigationShell.currentIndex,
@@ -25,51 +24,44 @@ class NavigationShell extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    final navSurface = isDark ? AppColors.bgSurface : AppColors.bgLightSurface;
 
     return Scaffold(
-      extendBody: true,
+      extendBody: false,
       body: navigationShell,
-      bottomNavigationBar: GlassBar(
-        borderSide: BarBorderSide.top,
-        color: navSurface,
-        opacity: 0.82,
-        blurSigma: 20,
-        child: NavigationBar(
-          backgroundColor: Colors.transparent,
-          surfaceTintColor: Colors.transparent,
-          elevation: 0,
-          selectedIndex: navigationShell.currentIndex,
-          onDestinationSelected: _onTap,
-          destinations: [
-            NavigationDestination(
-              icon: const AppIcon('nav_pets', size: 22),
-              selectedIcon: const AppIcon('nav_pets_active', size: 22, color: AppColors.primary),
-              label: l10n.navPets,
-            ),
-            NavigationDestination(
-              icon: const AppIcon('nav_care', size: 22),
-              selectedIcon: const AppIcon('nav_care_active', size: 22, color: AppColors.primary),
-              label: l10n.navCare,
-            ),
-            NavigationDestination(
-              icon: const AppIcon('nav_daily', size: 22),
-              selectedIcon: const AppIcon('nav_daily_active', size: 22, color: AppColors.primary),
-              label: l10n.navDaily,
-            ),
-            NavigationDestination(
-              icon: const AppIcon('nav_docs', size: 22),
-              selectedIcon: const AppIcon('nav_docs_active', size: 22, color: AppColors.primary),
-              label: l10n.navDocs,
-            ),
-            NavigationDestination(
-              icon: const AppIcon('nav_settings', size: 22),
-              selectedIcon: const AppIcon('nav_settings_active', size: 22, color: AppColors.primary),
-              label: l10n.navSettings,
-            ),
-          ],
-        ),
+      bottomNavigationBar: BrandedBottomNav(
+        currentIndex: navigationShell.currentIndex,
+        onTap: _onTap,
+        style: NavSurfaceStyle.solidBrand,
+        brandColor: const Color(0xFF3D6B47),
+        activePillColor: const Color(0xFFF5CB69),
+        activeContentColor: const Color(0xFF0A2E24),
+        items: [
+          BrandedNavItem(
+            icon: Icons.pets_outlined,
+            activeIcon: Icons.pets_rounded,
+            label: l10n.navPets,
+          ),
+          BrandedNavItem(
+            icon: Icons.favorite_outline_rounded,
+            activeIcon: Icons.favorite_rounded,
+            label: l10n.navCare,
+          ),
+          BrandedNavItem(
+            icon: Icons.checklist_outlined,
+            activeIcon: Icons.checklist_rounded,
+            label: l10n.navDaily,
+          ),
+          BrandedNavItem(
+            icon: Icons.folder_outlined,
+            activeIcon: Icons.folder_rounded,
+            label: l10n.navDocs,
+          ),
+          BrandedNavItem(
+            icon: Icons.settings_outlined,
+            activeIcon: Icons.settings_rounded,
+            label: l10n.navSettings,
+          ),
+        ],
       ),
     );
   }
